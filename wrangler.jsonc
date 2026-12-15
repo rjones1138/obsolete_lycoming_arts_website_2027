@@ -2,6 +2,6 @@
   "name": "lycoming-arts-website-2027",
   "compatibility_date": "2026-12-15",
   "assets": {
-    "directory": "."
+    "directory": "./_site"
   }
 }
