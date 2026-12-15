@@ -1,0 +1,5 @@
+<?php require_once __DIR__.'/includes/config.php'; $page_slug='mission'; $title='Lycoming Arts Mission | Lycoming Arts'; $description=''; require __DIR__.'/includes/header.php'; ?>
+<section class="page-heading"><p class="eyebrow">What we believe</p><h1>Lycoming Arts Mission</h1></section>
+<section class="guide-feature mission-feature"><figure><img class="guide-photo" src="<?=e($base)?>/assets/images/publicsculpture.jpg" alt="Steel heart and stone sculpture in downtown Williamsport"></figure><div><article><h2>Value</h2><p>LYCOMING ARTS believes the Arts are the creative expression of all aspects of human expression enhancing our legacy.</p></article><article><h2>Vision</h2><p>LYCOMING ARTS believes that by connecting our community through partnerships and shared vision Arts thrive, the collective quality of life prospers and a place is created where people passionately want to live.</p></article><article><h2>Mission</h2><p>LYCOMING ARTS works to create local and regional connections that generate awareness, opportunities, and support of the Arts.</p></article></div></section>
+
+<?php require __DIR__.'/includes/footer.php'; ?>

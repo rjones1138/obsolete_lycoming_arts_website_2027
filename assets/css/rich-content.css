@@ -1,0 +1,6 @@
+/* Rich text content. */
+.rich-content > :first-child { margin-top: 0; }
+.rich-content > :last-child { margin-bottom: 0; }
+.rich-content ul,.rich-content ol { padding-inline-start: 1.5em; }
+.rich-content ul { list-style: disc; }
+.rich-content ol { list-style: decimal; }

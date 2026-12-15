@@ -1,0 +1,613 @@
+# Clean public URLs. Apache/LiteSpeed; no hard-coded installation path.
+Options -MultiViews -Indexes
+DirectoryIndex index.php
+RewriteEngine On
+
+# Prevent direct requests for private shared includes.
+RewriteRule ^(?:includes)(?:/|$) - [F,L,NC]
+RewriteRule ^(?:README\.md|composer\.(?:json|lock))$ - [F,L,NC]
+# Reject extra path segments after PHP filenames.
+RewriteRule \.php/ - [F,L,NC]
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,L]
+<FilesMatch "(?i)(?:^error_log(?:\.|$)|^php_errorlog(?:\.|$)|\.(?:sql|log|bak|backup|old|orig|swp|ini|env|zip|tar|gz|7z|rar|dist|save|sqlite|sqlite3|dump)(?:\.|$)|~$)">
+Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+Header setifempty Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "DENY"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+
+
+# Legacy Squarespace page addresses (permanent redirects).
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/about/2025\-lycoming\-arts\-annual\-report/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/about/2025\-lycoming\-arts\-annual\-report/?$
+RewriteRule ^about/2025\-lycoming\-arts\-annual\-report/?$ %1/annual-report [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/about/become\-a\-friend\-of\-lycoming\-arts/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/about/become\-a\-friend\-of\-lycoming\-arts/?$
+RewriteRule ^about/become\-a\-friend\-of\-lycoming\-arts/?$ %1/support [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/about/lycoming\-arts\-board\-of\-directors/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/about/lycoming\-arts\-board\-of\-directors/?$
+RewriteRule ^about/lycoming\-arts\-board\-of\-directors/?$ %1/board-of-directors [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/about/lycoming\-arts\-mission/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/about/lycoming\-arts\-mission/?$
+RewriteRule ^about/lycoming\-arts\-mission/?$ %1/mission [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/about/parking\-for\-events/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/about/parking\-for\-events/?$
+RewriteRule ^about/parking\-for\-events/?$ %1/first-friday-parking [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/about/support\-lycoming\-arts/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/about/support\-lycoming\-arts/?$
+RewriteRule ^about/support\-lycoming\-arts/?$ %1/support [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/about/supporters\-of\-lycoming\-arts/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/about/supporters\-of\-lycoming\-arts/?$
+RewriteRule ^about/supporters\-of\-lycoming\-arts/?$ %1/donors [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/about/williamsport\-first\-friday\-faq/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/about/williamsport\-first\-friday\-faq/?$
+RewriteRule ^about/williamsport\-first\-friday\-faq/?$ %1/first-friday-faq [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/arts2go\-for\-kids\-2026/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/arts2go\-for\-kids\-2026/?$
+RewriteRule ^arts2go\-for\-kids\-2026/?$ %1/arts2go-for-kids [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/contact\-us/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/contact\-us/?$
+RewriteRule ^contact\-us/?$ %1/contact [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/first\-friday\-in\-williamsport\-pa/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/first\-friday\-in\-williamsport\-pa/?$
+RewriteRule ^first\-friday\-in\-williamsport\-pa/?$ %1/first-friday [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/arthur\-sterngold/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/arthur\-sterngold/?$
+RewriteRule ^gallery\-openings/arthur\-sterngold/?$ %1/arthur-sterngold [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/ashlee\-reitmeyer/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/ashlee\-reitmeyer/?$
+RewriteRule ^gallery\-openings/ashlee\-reitmeyer/?$ %1/ashlee-reitmeyer [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/brian\-druckenmiller/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/brian\-druckenmiller/?$
+RewriteRule ^gallery\-openings/brian\-druckenmiller/?$ %1/brian-druckenmiller [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/cee\-berninger/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/cee\-berninger/?$
+RewriteRule ^gallery\-openings/cee\-berninger/?$ %1/cee-berninger [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/deb\-mezick\-watercolor\-artist/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/deb\-mezick\-watercolor\-artist/?$
+RewriteRule ^gallery\-openings/deb\-mezick\-watercolor\-artist/?$ %1/deb-mezick-watercolor-artist [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/elaine\-rockoff/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/elaine\-rockoff/?$
+RewriteRule ^gallery\-openings/elaine\-rockoff/?$ %1/elaine-rockoff [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/elizabeth\-england\-artist/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/elizabeth\-england\-artist/?$
+RewriteRule ^gallery\-openings/elizabeth\-england\-artist/?$ %1/elizabeth-england-artist [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/emily\-flake/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/emily\-flake/?$
+RewriteRule ^gallery\-openings/emily\-flake/?$ %1/emily-flake [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/gail\-jones/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/gail\-jones/?$
+RewriteRule ^gallery\-openings/gail\-jones/?$ %1/gail-jones [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/gallery\-artists/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/gallery\-artists/?$
+RewriteRule ^gallery\-openings/gallery\-artists/?$ %1/gallery-artists [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/geoffrey\-haun/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/geoffrey\-haun/?$
+RewriteRule ^gallery\-openings/geoffrey\-haun/?$ %1/geoffrey-haun [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/holly\-patton\-shull/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/holly\-patton\-shull/?$
+RewriteRule ^gallery\-openings/holly\-patton\-shull/?$ %1/holly-patton-shull [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/joanne\-landis/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/joanne\-landis/?$
+RewriteRule ^gallery\-openings/joanne\-landis/?$ %1/joanne-landis [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/kenneth\-cobb/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/kenneth\-cobb/?$
+RewriteRule ^gallery\-openings/kenneth\-cobb/?$ %1/kenneth-cobb [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/leslie\-james\-painter/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/leslie\-james\-painter/?$
+RewriteRule ^gallery\-openings/leslie\-james\-painter/?$ %1/leslie-james-painter [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/leslie\-james\-simon\-ward/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/leslie\-james\-simon\-ward/?$
+RewriteRule ^gallery\-openings/leslie\-james\-simon\-ward/?$ %1/leslie-james-simon-ward [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/lorena\-beniquez/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/lorena\-beniquez/?$
+RewriteRule ^gallery\-openings/lorena\-beniquez/?$ %1/lorena-beniquez [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/lynn\-kibbe\-scratchboard\-artist/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/lynn\-kibbe\-scratchboard\-artist/?$
+RewriteRule ^gallery\-openings/lynn\-kibbe\-scratchboard\-artist/?$ %1/lynn-kibbe-scratchboard-artist [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/marcellus\-hammond/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/marcellus\-hammond/?$
+RewriteRule ^gallery\-openings/marcellus\-hammond/?$ %1/marcellus-hammond [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/marjorie\-hafer\-karen\-elias/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/marjorie\-hafer\-karen\-elias/?$
+RewriteRule ^gallery\-openings/marjorie\-hafer\-karen\-elias/?$ %1/marjorie-hafer-karen-elias [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/molly\-mchenry/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/molly\-mchenry/?$
+RewriteRule ^gallery\-openings/molly\-mchenry/?$ %1/molly-mchenry [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/peter\-williams/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/peter\-williams/?$
+RewriteRule ^gallery\-openings/peter\-williams/?$ %1/peter-williams [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/ric\-jones/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/ric\-jones/?$
+RewriteRule ^gallery\-openings/ric\-jones/?$ %1/ric-jones [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/ron\-beach/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/ron\-beach/?$
+RewriteRule ^gallery\-openings/ron\-beach/?$ %1/ron-beach [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/simon\-ward\-painter/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/simon\-ward\-painter/?$
+RewriteRule ^gallery\-openings/simon\-ward\-painter/?$ %1/simon-ward-painter [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/stacy\-kelley/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/stacy\-kelley/?$
+RewriteRule ^gallery\-openings/stacy\-kelley/?$ %1/stacy-kelley [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/gallery\-openings/steve\-brady/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/gallery\-openings/steve\-brady/?$
+RewriteRule ^gallery\-openings/steve\-brady/?$ %1/steve-brady [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/lycoming\-arts\-avenue\-of\-the\-arts/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/lycoming\-arts\-avenue\-of\-the\-arts/?$
+RewriteRule ^lycoming\-arts\-avenue\-of\-the\-arts/?$ %1/avenue-of-the-arts [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/lycoming\-arts\-film\-office/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/lycoming\-arts\-film\-office/?$
+RewriteRule ^lycoming\-arts\-film\-office/?$ %1/wild-valleys-film-office [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/lycoming\-arts\-juried\-art\-show/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/lycoming\-arts\-juried\-art\-show/?$
+RewriteRule ^lycoming\-arts\-juried\-art\-show/?$ %1/lycoming-arts-juried-art-show-february-2027 [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/lycoming\-arts\-professional\-gallery\-solo\-show\-requirements/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/lycoming\-arts\-professional\-gallery\-solo\-show\-requirements/?$
+RewriteRule ^lycoming\-arts\-professional\-gallery\-solo\-show\-requirements/?$ %1/art-submissions [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/river\-valley\-film\-festival/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/river\-valley\-film\-festival/?$
+RewriteRule ^river\-valley\-film\-festival/?$ %1/rvff/ [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rivervalleyfilmfestival/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rivervalleyfilmfestival/?$
+RewriteRule ^rivervalleyfilmfestival/?$ %1/rvff/ [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff$
+RewriteRule ^rvff$ %1/rvff/ [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-art\-of\-film\-publicity\-panel/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-art\-of\-film\-publicity\-panel/?$
+RewriteRule ^rvff\-2026\-art\-of\-film\-publicity\-panel/?$ %1/rvff/2026/art-of-film-publicity-panel [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-baby\-love/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-baby\-love/?$
+RewriteRule ^rvff\-2026\-baby\-love/?$ %1/rvff/2026/baby-love [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-batter\-up\-queen/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-batter\-up\-queen/?$
+RewriteRule ^rvff\-2026\-batter\-up\-queen/?$ %1/rvff/2026/batter-up-queen [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-brotherly\-hypocrisy/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-brotherly\-hypocrisy/?$
+RewriteRule ^rvff\-2026\-brotherly\-hypocrisy/?$ %1/rvff/2026/brotherly-hypocrisy [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-crime\-and\-parody/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-crime\-and\-parody/?$
+RewriteRule ^rvff\-2026\-crime\-and\-parody/?$ %1/rvff/2026/crime-and-parody [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-delco\-the\-movie/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-delco\-the\-movie/?$
+RewriteRule ^rvff\-2026\-delco\-the\-movie/?$ %1/rvff/2026/delco-the-movie [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-digital\-program/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-digital\-program/?$
+RewriteRule ^rvff\-2026\-digital\-program/?$ %1/rvff/2026/digital-program [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-do\-evil\-thoughts\-make\-an\-evil\-man/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-do\-evil\-thoughts\-make\-an\-evil\-man/?$
+RewriteRule ^rvff\-2026\-do\-evil\-thoughts\-make\-an\-evil\-man/?$ %1/rvff/2026/do-evil-thoughts-make-an-evil-man [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-dobrina/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-dobrina/?$
+RewriteRule ^rvff\-2026\-dobrina/?$ %1/rvff/2026/dobrina [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-friends\-of\-duke\-lake/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-friends\-of\-duke\-lake/?$
+RewriteRule ^rvff\-2026\-friends\-of\-duke\-lake/?$ %1/rvff/2026/friends-of-duke-lake [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-grand\-jury/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-grand\-jury/?$
+RewriteRule ^rvff\-2026\-grand\-jury/?$ %1/rvff/2026/grand-jury [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-grizzly\-peak/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-grizzly\-peak/?$
+RewriteRule ^rvff\-2026\-grizzly\-peak/?$ %1/rvff/2026/grizzly-peak [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-high\-stakes/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-high\-stakes/?$
+RewriteRule ^rvff\-2026\-high\-stakes/?$ %1/rvff/2026/high-stakes [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-hometown\-filmmaking\-panel/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-hometown\-filmmaking\-panel/?$
+RewriteRule ^rvff\-2026\-hometown\-filmmaking\-panel/?$ %1/rvff/2026/hometown-filmmaking-panel [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-il\-mio\-posto\-a\-tavola/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-il\-mio\-posto\-a\-tavola/?$
+RewriteRule ^rvff\-2026\-il\-mio\-posto\-a\-tavola/?$ %1/rvff/2026/il-mio-posto-a-tavola [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-immolation/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-immolation/?$
+RewriteRule ^rvff\-2026\-immolation/?$ %1/rvff/2026/immolation [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-in\-the\-middle\-of\-something/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-in\-the\-middle\-of\-something/?$
+RewriteRule ^rvff\-2026\-in\-the\-middle\-of\-something/?$ %1/rvff/2026/in-the-middle-of-something [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-job\-51/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-job\-51/?$
+RewriteRule ^rvff\-2026\-job\-51/?$ %1/rvff/2026/job-51 [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-on\-borrowed\-time/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-on\-borrowed\-time/?$
+RewriteRule ^rvff\-2026\-on\-borrowed\-time/?$ %1/rvff/2026/on-borrowed-time [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-on\-the\-flip\-side/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-on\-the\-flip\-side/?$
+RewriteRule ^rvff\-2026\-on\-the\-flip\-side/?$ %1/rvff/2026/on-the-flip-side [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-pest/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-pest/?$
+RewriteRule ^rvff\-2026\-pest/?$ %1/rvff/2026/pest [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-plush\-monkey/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-plush\-monkey/?$
+RewriteRule ^rvff\-2026\-plush\-monkey/?$ %1/rvff/2026/plush-monkey [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-raging\-midlife/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-raging\-midlife/?$
+RewriteRule ^rvff\-2026\-raging\-midlife/?$ %1/rvff/2026/raging-midlife [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-rotten\-apple/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-rotten\-apple/?$
+RewriteRule ^rvff\-2026\-rotten\-apple/?$ %1/rvff/2026/rotten-apple [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-saari/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-saari/?$
+RewriteRule ^rvff\-2026\-saari/?$ %1/rvff/2026/saari [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-saba/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-saba/?$
+RewriteRule ^rvff\-2026\-saba/?$ %1/rvff/2026/saba [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-schedule/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-schedule/?$
+RewriteRule ^rvff\-2026\-schedule/?$ %1/rvff/2026/schedule [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-selections/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-selections/?$
+RewriteRule ^rvff\-2026\-selections/?$ %1/rvff/2026/selections [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-shucking\-tradition/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-shucking\-tradition/?$
+RewriteRule ^rvff\-2026\-shucking\-tradition/?$ %1/rvff/2026/shucking-tradition [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-something\-else\-tonight/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-something\-else\-tonight/?$
+RewriteRule ^rvff\-2026\-something\-else\-tonight/?$ %1/rvff/2026/something-else-tonight [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-sunset\-smudge/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-sunset\-smudge/?$
+RewriteRule ^rvff\-2026\-sunset\-smudge/?$ %1/rvff/2026/sunset-smudge [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-take\-from\-me/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-take\-from\-me/?$
+RewriteRule ^rvff\-2026\-take\-from\-me/?$ %1/rvff/2026/take-from-me [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-tapes/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-tapes/?$
+RewriteRule ^rvff\-2026\-tapes/?$ %1/rvff/2026/tapes [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-tetrarch/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-tetrarch/?$
+RewriteRule ^rvff\-2026\-tetrarch/?$ %1/rvff/2026/tetrarch [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-the\-dying\-business/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-the\-dying\-business/?$
+RewriteRule ^rvff\-2026\-the\-dying\-business/?$ %1/rvff/2026/the-dying-business [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-the\-hunt\-for\-the\-sarayetti/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-the\-hunt\-for\-the\-sarayetti/?$
+RewriteRule ^rvff\-2026\-the\-hunt\-for\-the\-sarayetti/?$ %1/rvff/2026/the-hunt-for-the-sarayetti [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-the\-witchdoctor\-and\-the\-windmill/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-the\-witchdoctor\-and\-the\-windmill/?$
+RewriteRule ^rvff\-2026\-the\-witchdoctor\-and\-the\-windmill/?$ %1/rvff/2026/the-witchdoctor-and-the-windmill [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-transforming\-the\-beautiful\-game/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-transforming\-the\-beautiful\-game/?$
+RewriteRule ^rvff\-2026\-transforming\-the\-beautiful\-game/?$ %1/rvff/2026/transforming-the-beautiful-game [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-tuna\-tartare/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-tuna\-tartare/?$
+RewriteRule ^rvff\-2026\-tuna\-tartare/?$ %1/rvff/2026/tuna-tartare [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-wheres\-my\-ghost/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-wheres\-my\-ghost/?$
+RewriteRule ^rvff\-2026\-wheres\-my\-ghost/?$ %1/rvff/2026/wheres-my-ghost [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2026\-yer\-smackin/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2026\-yer\-smackin/?$
+RewriteRule ^rvff\-2026\-yer\-smackin/?$ %1/rvff/2026/yer-smackin [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff\-2027\-poster\-contest/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff\-2027\-poster\-contest/?$
+RewriteRule ^rvff\-2027\-poster\-contest/?$ %1/rvff/2027/poster-contest [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/williamsport\-art\-guide/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/williamsport\-art\-guide/?$
+RewriteRule ^williamsport\-art\-guide/?$ %1/art-guide [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/williamsport\-downtown\-walking\-tour/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/williamsport\-downtown\-walking\-tour/?$
+RewriteRule ^williamsport\-downtown\-walking\-tour/?$ %1/walking-tour [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/williamsport\-first\-friday\-vendor\-application\-2026/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/williamsport\-first\-friday\-vendor\-application\-2026/?$
+RewriteRule ^williamsport\-first\-friday\-vendor\-application\-2026/?$ %1/first-friday-vendor-applications [R=301,L,NE]
+
+# RVFF archive routes: clean URLs use root dispatchers.
+# Block direct execution of nested PHP templates and old archive templates.
+RewriteRule ^(?:rvff|RVFF2026)/.*[.]php$ - [F,L,NC]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/river-valley-film-festival(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/river-valley-film-festival(?:[.]php)?/?$
+RewriteRule ^river-valley-film-festival(?:[.]php)?/?$ %1/rvff/ [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-art-of-film-publicity-panel(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-art-of-film-publicity-panel(?:[.]php)?/?$
+RewriteRule ^rvff-2026-art-of-film-publicity-panel(?:[.]php)?/?$ %1/rvff/2026/art-of-film-publicity-panel [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-baby-love(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-baby-love(?:[.]php)?/?$
+RewriteRule ^rvff-2026-baby-love(?:[.]php)?/?$ %1/rvff/2026/baby-love [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-batter-up-queen(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-batter-up-queen(?:[.]php)?/?$
+RewriteRule ^rvff-2026-batter-up-queen(?:[.]php)?/?$ %1/rvff/2026/batter-up-queen [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-brotherly-hypocrisy(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-brotherly-hypocrisy(?:[.]php)?/?$
+RewriteRule ^rvff-2026-brotherly-hypocrisy(?:[.]php)?/?$ %1/rvff/2026/brotherly-hypocrisy [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-crime-and-parody(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-crime-and-parody(?:[.]php)?/?$
+RewriteRule ^rvff-2026-crime-and-parody(?:[.]php)?/?$ %1/rvff/2026/crime-and-parody [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-delco-the-movie(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-delco-the-movie(?:[.]php)?/?$
+RewriteRule ^rvff-2026-delco-the-movie(?:[.]php)?/?$ %1/rvff/2026/delco-the-movie [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-digital-program(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-digital-program(?:[.]php)?/?$
+RewriteRule ^rvff-2026-digital-program(?:[.]php)?/?$ %1/rvff/2026/digital-program [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-do-evil-thoughts-make-an-evil-man(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-do-evil-thoughts-make-an-evil-man(?:[.]php)?/?$
+RewriteRule ^rvff-2026-do-evil-thoughts-make-an-evil-man(?:[.]php)?/?$ %1/rvff/2026/do-evil-thoughts-make-an-evil-man [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-dobrina(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-dobrina(?:[.]php)?/?$
+RewriteRule ^rvff-2026-dobrina(?:[.]php)?/?$ %1/rvff/2026/dobrina [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-friends-of-duke-lake(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-friends-of-duke-lake(?:[.]php)?/?$
+RewriteRule ^rvff-2026-friends-of-duke-lake(?:[.]php)?/?$ %1/rvff/2026/friends-of-duke-lake [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-grand-jury(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-grand-jury(?:[.]php)?/?$
+RewriteRule ^rvff-2026-grand-jury(?:[.]php)?/?$ %1/rvff/2026/grand-jury [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-grizzly-peak(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-grizzly-peak(?:[.]php)?/?$
+RewriteRule ^rvff-2026-grizzly-peak(?:[.]php)?/?$ %1/rvff/2026/grizzly-peak [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-high-stakes(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-high-stakes(?:[.]php)?/?$
+RewriteRule ^rvff-2026-high-stakes(?:[.]php)?/?$ %1/rvff/2026/high-stakes [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-hometown-filmmaking-panel(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-hometown-filmmaking-panel(?:[.]php)?/?$
+RewriteRule ^rvff-2026-hometown-filmmaking-panel(?:[.]php)?/?$ %1/rvff/2026/hometown-filmmaking-panel [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-il-mio-posto-a-tavola(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-il-mio-posto-a-tavola(?:[.]php)?/?$
+RewriteRule ^rvff-2026-il-mio-posto-a-tavola(?:[.]php)?/?$ %1/rvff/2026/il-mio-posto-a-tavola [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-immolation(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-immolation(?:[.]php)?/?$
+RewriteRule ^rvff-2026-immolation(?:[.]php)?/?$ %1/rvff/2026/immolation [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-in-the-middle-of-something(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-in-the-middle-of-something(?:[.]php)?/?$
+RewriteRule ^rvff-2026-in-the-middle-of-something(?:[.]php)?/?$ %1/rvff/2026/in-the-middle-of-something [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-job-51(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-job-51(?:[.]php)?/?$
+RewriteRule ^rvff-2026-job-51(?:[.]php)?/?$ %1/rvff/2026/job-51 [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-on-borrowed-time(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-on-borrowed-time(?:[.]php)?/?$
+RewriteRule ^rvff-2026-on-borrowed-time(?:[.]php)?/?$ %1/rvff/2026/on-borrowed-time [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-on-the-flip-side(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-on-the-flip-side(?:[.]php)?/?$
+RewriteRule ^rvff-2026-on-the-flip-side(?:[.]php)?/?$ %1/rvff/2026/on-the-flip-side [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-pest(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-pest(?:[.]php)?/?$
+RewriteRule ^rvff-2026-pest(?:[.]php)?/?$ %1/rvff/2026/pest [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-plush-monkey(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-plush-monkey(?:[.]php)?/?$
+RewriteRule ^rvff-2026-plush-monkey(?:[.]php)?/?$ %1/rvff/2026/plush-monkey [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-raging-midlife(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-raging-midlife(?:[.]php)?/?$
+RewriteRule ^rvff-2026-raging-midlife(?:[.]php)?/?$ %1/rvff/2026/raging-midlife [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-rotten-apple(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-rotten-apple(?:[.]php)?/?$
+RewriteRule ^rvff-2026-rotten-apple(?:[.]php)?/?$ %1/rvff/2026/rotten-apple [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-saari(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-saari(?:[.]php)?/?$
+RewriteRule ^rvff-2026-saari(?:[.]php)?/?$ %1/rvff/2026/saari [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-saba(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-saba(?:[.]php)?/?$
+RewriteRule ^rvff-2026-saba(?:[.]php)?/?$ %1/rvff/2026/saba [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-schedule(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-schedule(?:[.]php)?/?$
+RewriteRule ^rvff-2026-schedule(?:[.]php)?/?$ %1/rvff/2026/schedule [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-selections(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-selections(?:[.]php)?/?$
+RewriteRule ^rvff-2026-selections(?:[.]php)?/?$ %1/rvff/2026/selections [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-shucking-tradition(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-shucking-tradition(?:[.]php)?/?$
+RewriteRule ^rvff-2026-shucking-tradition(?:[.]php)?/?$ %1/rvff/2026/shucking-tradition [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-something-else-tonight(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-something-else-tonight(?:[.]php)?/?$
+RewriteRule ^rvff-2026-something-else-tonight(?:[.]php)?/?$ %1/rvff/2026/something-else-tonight [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-sunset-smudge(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-sunset-smudge(?:[.]php)?/?$
+RewriteRule ^rvff-2026-sunset-smudge(?:[.]php)?/?$ %1/rvff/2026/sunset-smudge [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-take-from-me(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-take-from-me(?:[.]php)?/?$
+RewriteRule ^rvff-2026-take-from-me(?:[.]php)?/?$ %1/rvff/2026/take-from-me [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-tapes(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-tapes(?:[.]php)?/?$
+RewriteRule ^rvff-2026-tapes(?:[.]php)?/?$ %1/rvff/2026/tapes [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-tetrarch(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-tetrarch(?:[.]php)?/?$
+RewriteRule ^rvff-2026-tetrarch(?:[.]php)?/?$ %1/rvff/2026/tetrarch [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-the-dying-business(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-the-dying-business(?:[.]php)?/?$
+RewriteRule ^rvff-2026-the-dying-business(?:[.]php)?/?$ %1/rvff/2026/the-dying-business [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-the-hunt-for-the-sarayetti(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-the-hunt-for-the-sarayetti(?:[.]php)?/?$
+RewriteRule ^rvff-2026-the-hunt-for-the-sarayetti(?:[.]php)?/?$ %1/rvff/2026/the-hunt-for-the-sarayetti [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-the-witchdoctor-and-the-windmill(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-the-witchdoctor-and-the-windmill(?:[.]php)?/?$
+RewriteRule ^rvff-2026-the-witchdoctor-and-the-windmill(?:[.]php)?/?$ %1/rvff/2026/the-witchdoctor-and-the-windmill [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-transforming-the-beautiful-game(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-transforming-the-beautiful-game(?:[.]php)?/?$
+RewriteRule ^rvff-2026-transforming-the-beautiful-game(?:[.]php)?/?$ %1/rvff/2026/transforming-the-beautiful-game [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-tuna-tartare(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-tuna-tartare(?:[.]php)?/?$
+RewriteRule ^rvff-2026-tuna-tartare(?:[.]php)?/?$ %1/rvff/2026/tuna-tartare [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-wheres-my-ghost(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-wheres-my-ghost(?:[.]php)?/?$
+RewriteRule ^rvff-2026-wheres-my-ghost(?:[.]php)?/?$ %1/rvff/2026/wheres-my-ghost [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2026-yer-smackin(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2026-yer-smackin(?:[.]php)?/?$
+RewriteRule ^rvff-2026-yer-smackin(?:[.]php)?/?$ %1/rvff/2026/yer-smackin [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/rvff-2027-poster-contest(?:[.]php)?/?[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff-2027-poster-contest(?:[.]php)?/?$
+RewriteRule ^rvff-2027-poster-contest(?:[.]php)?/?$ %1/rvff/2027/poster-contest [R=301,L,NE]
+RewriteRule ^rvff/$ river-valley-film-festival.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/art-of-film-publicity-panel/$
+RewriteRule ^rvff/2026/art-of-film-publicity-panel/$ %1/rvff/2026/art-of-film-publicity-panel [R=301,L,NE]
+RewriteRule ^rvff/2026/art-of-film-publicity-panel$ rvff-2026-art-of-film-publicity-panel.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/baby-love/$
+RewriteRule ^rvff/2026/baby-love/$ %1/rvff/2026/baby-love [R=301,L,NE]
+RewriteRule ^rvff/2026/baby-love$ rvff-2026-baby-love.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/batter-up-queen/$
+RewriteRule ^rvff/2026/batter-up-queen/$ %1/rvff/2026/batter-up-queen [R=301,L,NE]
+RewriteRule ^rvff/2026/batter-up-queen$ rvff-2026-batter-up-queen.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/brotherly-hypocrisy/$
+RewriteRule ^rvff/2026/brotherly-hypocrisy/$ %1/rvff/2026/brotherly-hypocrisy [R=301,L,NE]
+RewriteRule ^rvff/2026/brotherly-hypocrisy$ rvff-2026-brotherly-hypocrisy.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/crime-and-parody/$
+RewriteRule ^rvff/2026/crime-and-parody/$ %1/rvff/2026/crime-and-parody [R=301,L,NE]
+RewriteRule ^rvff/2026/crime-and-parody$ rvff-2026-crime-and-parody.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/delco-the-movie/$
+RewriteRule ^rvff/2026/delco-the-movie/$ %1/rvff/2026/delco-the-movie [R=301,L,NE]
+RewriteRule ^rvff/2026/delco-the-movie$ rvff-2026-delco-the-movie.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/digital-program/$
+RewriteRule ^rvff/2026/digital-program/$ %1/rvff/2026/digital-program [R=301,L,NE]
+RewriteRule ^rvff/2026/digital-program$ rvff-2026-digital-program.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/do-evil-thoughts-make-an-evil-man/$
+RewriteRule ^rvff/2026/do-evil-thoughts-make-an-evil-man/$ %1/rvff/2026/do-evil-thoughts-make-an-evil-man [R=301,L,NE]
+RewriteRule ^rvff/2026/do-evil-thoughts-make-an-evil-man$ rvff-2026-do-evil-thoughts-make-an-evil-man.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/dobrina/$
+RewriteRule ^rvff/2026/dobrina/$ %1/rvff/2026/dobrina [R=301,L,NE]
+RewriteRule ^rvff/2026/dobrina$ rvff-2026-dobrina.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/friends-of-duke-lake/$
+RewriteRule ^rvff/2026/friends-of-duke-lake/$ %1/rvff/2026/friends-of-duke-lake [R=301,L,NE]
+RewriteRule ^rvff/2026/friends-of-duke-lake$ rvff-2026-friends-of-duke-lake.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/grand-jury/$
+RewriteRule ^rvff/2026/grand-jury/$ %1/rvff/2026/grand-jury [R=301,L,NE]
+RewriteRule ^rvff/2026/grand-jury$ rvff-2026-grand-jury.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/grizzly-peak/$
+RewriteRule ^rvff/2026/grizzly-peak/$ %1/rvff/2026/grizzly-peak [R=301,L,NE]
+RewriteRule ^rvff/2026/grizzly-peak$ rvff-2026-grizzly-peak.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/high-stakes/$
+RewriteRule ^rvff/2026/high-stakes/$ %1/rvff/2026/high-stakes [R=301,L,NE]
+RewriteRule ^rvff/2026/high-stakes$ rvff-2026-high-stakes.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/hometown-filmmaking-panel/$
+RewriteRule ^rvff/2026/hometown-filmmaking-panel/$ %1/rvff/2026/hometown-filmmaking-panel [R=301,L,NE]
+RewriteRule ^rvff/2026/hometown-filmmaking-panel$ rvff-2026-hometown-filmmaking-panel.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/il-mio-posto-a-tavola/$
+RewriteRule ^rvff/2026/il-mio-posto-a-tavola/$ %1/rvff/2026/il-mio-posto-a-tavola [R=301,L,NE]
+RewriteRule ^rvff/2026/il-mio-posto-a-tavola$ rvff-2026-il-mio-posto-a-tavola.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/immolation/$
+RewriteRule ^rvff/2026/immolation/$ %1/rvff/2026/immolation [R=301,L,NE]
+RewriteRule ^rvff/2026/immolation$ rvff-2026-immolation.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/in-the-middle-of-something/$
+RewriteRule ^rvff/2026/in-the-middle-of-something/$ %1/rvff/2026/in-the-middle-of-something [R=301,L,NE]
+RewriteRule ^rvff/2026/in-the-middle-of-something$ rvff-2026-in-the-middle-of-something.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/job-51/$
+RewriteRule ^rvff/2026/job-51/$ %1/rvff/2026/job-51 [R=301,L,NE]
+RewriteRule ^rvff/2026/job-51$ rvff-2026-job-51.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/on-borrowed-time/$
+RewriteRule ^rvff/2026/on-borrowed-time/$ %1/rvff/2026/on-borrowed-time [R=301,L,NE]
+RewriteRule ^rvff/2026/on-borrowed-time$ rvff-2026-on-borrowed-time.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/on-the-flip-side/$
+RewriteRule ^rvff/2026/on-the-flip-side/$ %1/rvff/2026/on-the-flip-side [R=301,L,NE]
+RewriteRule ^rvff/2026/on-the-flip-side$ rvff-2026-on-the-flip-side.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/pest/$
+RewriteRule ^rvff/2026/pest/$ %1/rvff/2026/pest [R=301,L,NE]
+RewriteRule ^rvff/2026/pest$ rvff-2026-pest.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/plush-monkey/$
+RewriteRule ^rvff/2026/plush-monkey/$ %1/rvff/2026/plush-monkey [R=301,L,NE]
+RewriteRule ^rvff/2026/plush-monkey$ rvff-2026-plush-monkey.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/raging-midlife/$
+RewriteRule ^rvff/2026/raging-midlife/$ %1/rvff/2026/raging-midlife [R=301,L,NE]
+RewriteRule ^rvff/2026/raging-midlife$ rvff-2026-raging-midlife.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/rotten-apple/$
+RewriteRule ^rvff/2026/rotten-apple/$ %1/rvff/2026/rotten-apple [R=301,L,NE]
+RewriteRule ^rvff/2026/rotten-apple$ rvff-2026-rotten-apple.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/saari/$
+RewriteRule ^rvff/2026/saari/$ %1/rvff/2026/saari [R=301,L,NE]
+RewriteRule ^rvff/2026/saari$ rvff-2026-saari.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/saba/$
+RewriteRule ^rvff/2026/saba/$ %1/rvff/2026/saba [R=301,L,NE]
+RewriteRule ^rvff/2026/saba$ rvff-2026-saba.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/schedule/$
+RewriteRule ^rvff/2026/schedule/$ %1/rvff/2026/schedule [R=301,L,NE]
+RewriteRule ^rvff/2026/schedule$ rvff-2026-schedule.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/selections/$
+RewriteRule ^rvff/2026/selections/$ %1/rvff/2026/selections [R=301,L,NE]
+RewriteRule ^rvff/2026/selections$ rvff-2026-selections.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/shucking-tradition/$
+RewriteRule ^rvff/2026/shucking-tradition/$ %1/rvff/2026/shucking-tradition [R=301,L,NE]
+RewriteRule ^rvff/2026/shucking-tradition$ rvff-2026-shucking-tradition.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/something-else-tonight/$
+RewriteRule ^rvff/2026/something-else-tonight/$ %1/rvff/2026/something-else-tonight [R=301,L,NE]
+RewriteRule ^rvff/2026/something-else-tonight$ rvff-2026-something-else-tonight.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/sunset-smudge/$
+RewriteRule ^rvff/2026/sunset-smudge/$ %1/rvff/2026/sunset-smudge [R=301,L,NE]
+RewriteRule ^rvff/2026/sunset-smudge$ rvff-2026-sunset-smudge.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/take-from-me/$
+RewriteRule ^rvff/2026/take-from-me/$ %1/rvff/2026/take-from-me [R=301,L,NE]
+RewriteRule ^rvff/2026/take-from-me$ rvff-2026-take-from-me.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/tapes/$
+RewriteRule ^rvff/2026/tapes/$ %1/rvff/2026/tapes [R=301,L,NE]
+RewriteRule ^rvff/2026/tapes$ rvff-2026-tapes.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/tetrarch/$
+RewriteRule ^rvff/2026/tetrarch/$ %1/rvff/2026/tetrarch [R=301,L,NE]
+RewriteRule ^rvff/2026/tetrarch$ rvff-2026-tetrarch.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/the-dying-business/$
+RewriteRule ^rvff/2026/the-dying-business/$ %1/rvff/2026/the-dying-business [R=301,L,NE]
+RewriteRule ^rvff/2026/the-dying-business$ rvff-2026-the-dying-business.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/the-hunt-for-the-sarayetti/$
+RewriteRule ^rvff/2026/the-hunt-for-the-sarayetti/$ %1/rvff/2026/the-hunt-for-the-sarayetti [R=301,L,NE]
+RewriteRule ^rvff/2026/the-hunt-for-the-sarayetti$ rvff-2026-the-hunt-for-the-sarayetti.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/the-witchdoctor-and-the-windmill/$
+RewriteRule ^rvff/2026/the-witchdoctor-and-the-windmill/$ %1/rvff/2026/the-witchdoctor-and-the-windmill [R=301,L,NE]
+RewriteRule ^rvff/2026/the-witchdoctor-and-the-windmill$ rvff-2026-the-witchdoctor-and-the-windmill.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/transforming-the-beautiful-game/$
+RewriteRule ^rvff/2026/transforming-the-beautiful-game/$ %1/rvff/2026/transforming-the-beautiful-game [R=301,L,NE]
+RewriteRule ^rvff/2026/transforming-the-beautiful-game$ rvff-2026-transforming-the-beautiful-game.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/tuna-tartare/$
+RewriteRule ^rvff/2026/tuna-tartare/$ %1/rvff/2026/tuna-tartare [R=301,L,NE]
+RewriteRule ^rvff/2026/tuna-tartare$ rvff-2026-tuna-tartare.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/wheres-my-ghost/$
+RewriteRule ^rvff/2026/wheres-my-ghost/$ %1/rvff/2026/wheres-my-ghost [R=301,L,NE]
+RewriteRule ^rvff/2026/wheres-my-ghost$ rvff-2026-wheres-my-ghost.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2026/yer-smackin/$
+RewriteRule ^rvff/2026/yer-smackin/$ %1/rvff/2026/yer-smackin [R=301,L,NE]
+RewriteRule ^rvff/2026/yer-smackin$ rvff-2026-yer-smackin.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/rvff/2027/poster-contest/$
+RewriteRule ^rvff/2027/poster-contest/$ %1/rvff/2027/poster-contest [R=301,L,NE]
+RewriteRule ^rvff/2027/poster-contest$ rvff-2027-poster-contest.php [L]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/bobby\-yan\.png$
+RewriteRule ^RVFF2026/bobby\-yan\.png$ %1/rvff/2026/bobby-yan.png [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/delco\-poster\.jpg$
+RewriteRule ^RVFF2026/delco\-poster\.jpg$ %1/rvff/2026/delco-poster.jpg [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/eric\-mcclanahan\.png$
+RewriteRule ^RVFF2026/eric\-mcclanahan\.png$ %1/rvff/2026/eric-mcclanahan.png [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/ethan\-alter\.png$
+RewriteRule ^RVFF2026/ethan\-alter\.png$ %1/rvff/2026/ethan-alter.png [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/film\-selection\-links\.js$
+RewriteRule ^RVFF2026/film\-selection\-links\.js$ %1/rvff/2026/film-selection-links.js [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/otto\-bookstore\.png$
+RewriteRule ^RVFF2026/otto\-bookstore\.png$ %1/rvff/2026/otto-bookstore.png [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/program\-cover\.png$
+RewriteRule ^RVFF2026/program\-cover\.png$ %1/rvff/2026/program-cover.png [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/program\.pdf$
+RewriteRule ^RVFF2026/program\.pdf$ %1/rvff/2026/program.pdf [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/ray\-izad\-mehr\.png$
+RewriteRule ^RVFF2026/ray\-izad\-mehr\.png$ %1/rvff/2026/ray-izad-mehr.png [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/russell\-schwartz\.png$
+RewriteRule ^RVFF2026/russell\-schwartz\.png$ %1/rvff/2026/russell-schwartz.png [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/sara\-vahabi\.png$
+RewriteRule ^RVFF2026/sara\-vahabi\.png$ %1/rvff/2026/sara-vahabi.png [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/sean\-young\.jpg$
+RewriteRule ^RVFF2026/sean\-young\.jpg$ %1/rvff/2026/sean-young.jpg [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/selection\-link\.js$
+RewriteRule ^RVFF2026/selection\-link\.js$ %1/rvff/2026/selection-link.js [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/RVFF2026/thomas\-koveleskie\.png$
+RewriteRule ^RVFF2026/thomas\-koveleskie\.png$ %1/rvff/2026/thomas-koveleskie.png [R=301,L,NE]
+RewriteRule ^RVFF2026(?:/|$) - [F,L,NC]
+
+# The error handler must not itself redirect.
+RewriteRule ^404[.]php$ - [L]
+
+# Only redirect PHP requests made explicitly by the browser.
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*/index[.]php[?[:space:]] [NC]
+RewriteCond %{REQUEST_URI} ^(.*)/index[.]php$
+RewriteRule ^index[.]php$ %1/ [R=301,L,NE]
+RewriteCond %{REQUEST_URI} ^(.*)/index/?$
+RewriteRule ^index/?$ %1/ [R=301,L,NE]
+RewriteCond %{THE_REQUEST} [[:space:]][^?[:space:]]*[.]php[?[:space:]] [NC]
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteCond %{REQUEST_URI} ^(.*)/[^/]+[.]php$
+RewriteRule ^([a-zA-Z0-9_-]+)[.]php$ %1/$1 [R=301,L,NE]
+
+# Canonicalize trailing slashes on known public pages.
+RewriteCond %{REQUEST_URI} ^(.*)/[^/]+/$
+RewriteRule ^(avenue\-of\-the\-arts|simon\-ward\-painter|volunteer|lycoming\-arts\-juried\-art\-show\-february\-2027|amanda\-m\-emig\-santa\-collection\-2025|submit\-your\-marketing\-idea|contact|gallery\-artists|about|geoffrey\-haun|elizabeth\-england\-artist|elaine\-rockoff|events|publicartworks|mandi\-engel\-2026|board\-of\-directors|artventure\-camp|gail\-jones|lorena\-beniquez|maggie\-kemmerer\-2026|sue\-nichols\-2025|susquehanna\-greenway\-photography\-contest\-winners\-2026|javonne\-rushing\-2026|walking\-tour|jason\-bloois\-photography\-2026|cee\-berninger|uriah\-marcellus\-hammond\-2025|brian\-druckenmiller|leslie\-james\-painter|art\-submissions|our\-affiliates|storytellers\-book\-club|first\-friday|first\-friday\-vendor\-applications|damon\-mccloskey\-2025|first\-friday\-parking|debra\-moffitt\-2026|our\-sponsors|mission|joanne\-landis|eric\-beiter\-photography\-2026|arts\-in\-the\-neighborhood|our\-collaborations|austin\-orelli\-2025|steve\-brady|ric\-jones|marcellus\-hammond|art\-guide|first\-friday\-faq|kenneth\-cobb|wild\-valleys\-film\-office|leslie\-landon\-2025|thanks\-for\-your\-interest\-in\-storytellers\-2027|committee\-meetings\-calendar|shane\-kiefer\-2025|molly\-mchenry|peter\-williams|noah\-beiter\-photography\-2026|current\-exhibition\-schedule|holly\-patton\-shull|german\-christmas\-market|marjorie\-hafer\-karen\-elias|ashlee\-reitmeyer\-2026|ron\-beach|donors|deb\-mezick\-watercolor\-artist|maggie\-kemmerer\-2025|photography\-by\-harland\-2025|arthur\-sterngold|justin\-mackenzie\-2026|storytellers\-book\-fair\-2027\-sign\-up|annual\-report|emily\-flake|arts2go\-for\-kids|stacy\-kelley|thanks\-for\-submitting\-your\-work|worth\-rawson\-2026|ashlee\-reitmeyer|programs|leslie\-james\-simon\-ward|support|lynn\-kibbe\-scratchboard\-artist|roger\-shipley\-2026)/$ %1/$1 [R=301,L,NE]
+
+# Serve existing public PHP pages internally; leave files and folders alone.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([a-zA-Z0-9_-]+)$ $1.php [L]
+
+
+# Unknown public paths use the portable 404 handler.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ 404.php [L]

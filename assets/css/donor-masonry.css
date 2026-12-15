@@ -1,0 +1,17 @@
+/* Donor cards: masonry-style columns, without stretched rows. */
+.donor-grid.donor-masonry {
+    display: block;
+    column-count: 2;
+    column-gap: 24px;
+}
+.donor-grid.donor-masonry > article {
+    display: inline-block;
+    box-sizing: border-box;
+    width: 100%;
+    vertical-align: top;
+    break-inside: avoid;
+    margin: 0 0 24px;
+}
+@media (max-width: 620px) {
+    .donor-grid.donor-masonry { column-count: 1; }
+}

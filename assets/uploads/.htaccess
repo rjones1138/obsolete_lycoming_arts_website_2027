@@ -1,0 +1,23 @@
+Options -Indexes -ExecCGI -MultiViews
+# Never inherit a PHP or CGI handler for uploaded documents.
+SetHandler none
+RemoveHandler .jpg .jpeg .png .webp .pdf
+RemoveType .jpg .jpeg .png .webp .pdf
+AddType image/jpeg .jpg .jpeg
+AddType image/png .png
+AddType image/webp .webp
+AddType application/pdf .pdf
+# Allow only generated media filenames with a single safe extension.
+<FilesMatch "(?i)^(?![a-z0-9_-]+\.(?:jpg|jpeg|png|webp|pdf)$).+$">
+Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
+<IfModule mod_headers.c>
+<FilesMatch "(?i)\.pdf$">
+Header always set Content-Disposition "attachment"
+Header always set Content-Security-Policy "sandbox; default-src 'none'"
+</FilesMatch>
+</IfModule>

@@ -1,0 +1,205 @@
+[
+  {
+    "name": "UPMC",
+    "url": "https://www.upmc.com",
+    "sponsoring": "Williamsport First Friday",
+    "logo": "assets/images/sponsors/UPMC-4.jpg",
+    "active": true
+  },
+  {
+    "name": "FCFP",
+    "url": "https://www.fcfpartnership.org",
+    "sponsoring": "Century Funds Grant for Susquehanna River School of Art",
+    "logo": "assets/images/sponsors/Main-FCFP.jpg",
+    "active": true
+  },
+  {
+    "name": "Woodlands Bank",
+    "url": "https://woodlandsbank.com",
+    "sponsoring": "Williamsport First Friday Music",
+    "logo": "assets/images/sponsors/Main-Woodlands.jpg",
+    "active": true
+  },
+  {
+    "name": "Wellspan Health",
+    "url": "https://wellspan.com",
+    "sponsoring": "Williamsport First Friday Art Cart and Arts in the Neighborhood",
+    "logo": "assets/images/sponsors/WellspanLargeCarouselLogo.jpg",
+    "active": true
+  },
+  {
+    "name": "Lycoming College",
+    "url": "https://www.lycoming.edu",
+    "sponsoring": "German Christmas Market",
+    "logo": "assets/images/sponsors/lycomingcollege-2.jpg",
+    "active": true
+  },
+  {
+    "name": "Renewal by Anderson",
+    "url": "https://offers.renewalbyandersen.com/esler/social/c/channel/market/campaign/offer/",
+    "sponsoring": "Williamsport First Friday",
+    "logo": "assets/images/sponsors/renewalByanderson-5.jpg",
+    "active": true
+  },
+  {
+    "name": "Beiter's",
+    "url": "https://www.beiters.com",
+    "sponsoring": "River Valley Film Festival",
+    "logo": "",
+    "active": false
+  },
+  {
+    "name": "New Trail Brewing Co.",
+    "url": "https://newtrailbrewing.com",
+    "sponsoring": "Spirits of Williamsport",
+    "logo": "assets/images/sponsors/newtrail-2.jpg",
+    "active": true
+  },
+  {
+    "name": "MoJo Active",
+    "url": "https://www.mojoactive.com",
+    "sponsoring": "River Valley Film Festival",
+    "logo": "assets/images/sponsors/Main-MoJoActive.jpg",
+    "active": true
+  },
+  {
+    "name": "Lycoming County Visitor's Bureau",
+    "url": "https://visitlycomingcounty.com",
+    "sponsoring": "Williamsport First Friday",
+    "logo": "assets/images/sponsors/williamsportlycomingtourism-2.jpg",
+    "active": true
+  },
+  {
+    "name": "Shop-Vac & SK Tools",
+    "url": "https://www.shopvac.com",
+    "sponsoring": "River Valley Film Festival",
+    "logo": "",
+    "active": false
+  },
+  {
+    "name": "John Ryan Brewery",
+    "url": "https://www.johnryanbrewery.com",
+    "sponsoring": "German Christmas Market",
+    "logo": "assets/images/sponsors/johnryan-2.jpg",
+    "active": true
+  },
+  {
+    "name": "Pennsylvania Council on the Arts",
+    "url": "https://www.pa.gov/agencies/coa",
+    "sponsoring": "Artist Workshops",
+    "logo": "",
+    "active": false
+  },
+  {
+    "name": "Smith Burch Insurance",
+    "url": "https://agency.nationwide.com/pa/williamsport/17701/seth-b-burch",
+    "sponsoring": "German Christmas Market",
+    "logo": "",
+    "active": false
+  },
+  {
+    "name": "A.O. Rent",
+    "url": "https://aorent.com",
+    "sponsoring": "German Christmas Market",
+    "logo": "assets/images/sponsors/Main-AOR-3.jpg",
+    "active": true
+  },
+  {
+    "name": "Williamsport Business Association",
+    "url": "https://williamsportpa.org",
+    "sponsoring": "German Christmas Market",
+    "logo": "",
+    "active": false
+  },
+  {
+    "name": "Inner Stoic",
+    "url": "https://www.innerstoic.com",
+    "sponsoring": "German Christmas Market",
+    "logo": "assets/images/sponsors/innerstoic-2.jpg",
+    "active": true
+  },
+  {
+    "name": "Ken and Kristie Healy Foundation",
+    "url": "",
+    "sponsoring": "River Valley Film Festival",
+    "logo": "assets/images/sponsors/healy-3.jpg",
+    "active": true
+  },
+  {
+    "name": "Sunbelt Rentals",
+    "url": "https://www.sunbeltrentals.com",
+    "sponsoring": "German Christmas Market",
+    "logo": "assets/images/sponsors/sunbelt-2.jpg",
+    "active": true
+  },
+  {
+    "name": "Fort Muncy Garden Center",
+    "url": "https://www.fortmuncygardencenter.com",
+    "sponsoring": "German Christmas Market",
+    "logo": "",
+    "active": false
+  },
+  {
+    "name": "Bullfrog Brewery",
+    "url": "https://bullfrogbrewery.com",
+    "sponsoring": "River Valley Film Festival",
+    "logo": "assets/images/sponsors/bullfrog-3.jpg",
+    "active": true
+  },
+  {
+    "name": "Evergreen Wealth Solutions",
+    "url": "https://evergreenwealthsolutions.com",
+    "sponsoring": "German Christmas Market",
+    "logo": "",
+    "active": false
+  },
+  {
+    "name": "Barr Ace Hardware",
+    "url": "https://barrshardware.com",
+    "sponsoring": "German Christmas Market",
+    "logo": "assets/images/sponsors/Main-BarrAce.jpg",
+    "active": true
+  },
+  {
+    "name": "Ford Custom Renovation",
+    "url": "https://fordcustomrenovation.com",
+    "sponsoring": "German Christmas Market",
+    "logo": "assets/images/sponsors/ford-2.jpg",
+    "active": true
+  },
+  {
+    "name": "Dohl Construction",
+    "url": "https://dohlconstruction.com",
+    "sponsoring": "German Christmas Market",
+    "logo": "assets/images/sponsors/Dohl.jpg",
+    "active": true
+  },
+  {
+    "name": "North Branch Art Trail",
+    "url": "https://northbrancharttrail.com",
+    "sponsoring": "",
+    "logo": "assets/images/sponsors/NBAT.jpg",
+    "active": true
+  },
+  {
+    "name": "The Graphic Hive",
+    "url": "",
+    "sponsoring": "",
+    "logo": "assets/images/sponsors/Graphic-Hive.jpg",
+    "active": true
+  },
+  {
+    "name": "DWA",
+    "url": "",
+    "sponsoring": "",
+    "logo": "assets/images/sponsors/Main-DWA.jpg",
+    "active": true
+  },
+  {
+    "name": "Kintra",
+    "url": "",
+    "sponsoring": "",
+    "logo": "assets/images/sponsors/Main-Kintra.jpg",
+    "active": true
+  }
+]

@@ -1,0 +1,9 @@
+<?php require_once __DIR__.'/includes/config.php'; $page_slug='current-exhibition-schedule'; $title='Current Exhibition Schedule | Lycoming Arts'; $description=''; require __DIR__.'/includes/header.php'; ?>
+<section class="page-heading program-heading compact-art-heading"><p class="eyebrow">Arts in the Neighborhood</p><h1>Current Exhibition Schedule</h1><p class="lead">Explore current and upcoming exhibitions at Lycoming Arts.</p></section>
+<section class="guide-feature" style="grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;padding-top:0;padding-bottom:24px" id="exhibition-intro"><figure><img src="<?=e($base)?>/assets/images/current-exhibition.jpg?v=26b1b0d1604e" alt="Artist with a colorful framed painting" style="width:100%;max-width:320px;height:auto" loading="lazy"></figure><div><h2>Lycoming Arts Gallery Exhibitions</h2><p>Visit our galleries at 46 West 4th Street in downtown Williamsport. Discover work by our monthly featured artists, Bald Eagle Art League artists and student artists in our Y’Art and College Town galleries.</p><p>Exhibitions open on First Fridays and continue throughout the month.</p><div class="exhibition-actions"><a class="button" href="<?=e($base)?>/arts-in-the-neighborhood">Arts in the Neighborhood ↗</a><a class="button" href="<?=e($base)?>/lycoming-arts-juried-art-show-february-2027">February 2027 Juried Art Show ↗</a><a class="button" href="<?=e($base)?>/art-submissions">Art Submissions ↗</a></div></div></section>
+<style>@media(max-width:720px){#exhibition-intro{grid-template-columns:1fr!important}}</style>
+<section class="calendar-full calendar-contained" aria-label="Upcoming gallery exhibitions">
+<script src="https://elfsightcdn.com/platform.js" async></script><div class="elfsight-app-3e54e582-dc13-49d9-8e38-8fb2a76daafa" data-elfsight-app-lazy="" data-elfsight-app-filter-tags="Gallery"></div>
+</section>
+
+<?php require __DIR__.'/includes/footer.php'; ?>

@@ -1,0 +1,290 @@
+{
+  "menus": {
+    "main": [
+      {
+        "label": "Home",
+        "target": "index",
+        "external": false,
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Events",
+        "target": "events",
+        "external": false,
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Our Programs",
+        "target": "programs",
+        "external": false,
+        "visible": true,
+        "children": [
+          {
+            "label": "Williamsport First Friday™",
+            "target": "first-friday",
+            "external": false,
+            "visible": true,
+            "children": [
+              {
+                "label": "Vendor Applications",
+                "target": "first-friday-vendor-applications",
+                "external": false,
+                "visible": true,
+                "children": []
+              },
+              {
+                "label": "FAQ",
+                "target": "first-friday-faq",
+                "external": false,
+                "visible": true,
+                "children": []
+              },
+              {
+                "label": "Parking",
+                "target": "first-friday-parking",
+                "external": false,
+                "visible": true,
+                "children": []
+              },
+              {
+                "label": "Arts2Go! for Kids",
+                "target": "arts2go-for-kids",
+                "external": false,
+                "visible": true,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Arts in the Neighborhood",
+            "target": "arts-in-the-neighborhood",
+            "external": false,
+            "visible": true,
+            "children": [
+              {
+                "label": "Current Exhibition Schedule",
+                "target": "current-exhibition-schedule",
+                "external": false,
+                "visible": true,
+                "children": []
+              },
+              {
+                "label": "February 2027 Juried Art Show",
+                "target": "lycoming-arts-juried-art-show-february-2027",
+                "external": false,
+                "visible": true,
+                "children": []
+              },
+              {
+                "label": "Call For Artists",
+                "target": "art-submissions",
+                "external": false,
+                "visible": true,
+                "children": []
+              },
+              {
+                "label": "ArtVenture Camp",
+                "target": "artventure-camp",
+                "external": false,
+                "visible": true,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Wild Valleys Film Office",
+            "target": "wild-valleys-film-office",
+            "external": false,
+            "visible": true,
+            "children": []
+          },
+          {
+            "label": "River Valley Film Festival",
+            "target": "river-valley-film-festival",
+            "external": false,
+            "visible": true,
+            "children": [
+              {
+                "label": "RVFF Poster Contest",
+                "target": "rvff-2027-poster-contest",
+                "external": false,
+                "visible": true,
+                "children": []
+              }
+            ]
+          },
+          {
+            "label": "Public ARTWORKS",
+            "target": "publicartworks",
+            "external": false,
+            "visible": true,
+            "children": []
+          },
+          {
+            "label": "Our Collaborations",
+            "target": "our-collaborations",
+            "external": false,
+            "visible": true,
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "About",
+        "target": "about",
+        "external": false,
+        "visible": true,
+        "children": [
+          {
+            "label": "Mission",
+            "target": "mission",
+            "external": false,
+            "visible": true,
+            "children": []
+          },
+          {
+            "label": "Board of Directors",
+            "target": "board-of-directors",
+            "external": false,
+            "visible": true,
+            "children": []
+          },
+          {
+            "label": "2025 Annual Report",
+            "target": "annual-report",
+            "external": false,
+            "visible": true,
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Our Supporters",
+        "target": "our-sponsors",
+        "external": false,
+        "visible": true,
+        "children": [
+          {
+            "label": "Our Sponsors",
+            "target": "our-sponsors",
+            "external": false,
+            "visible": true,
+            "children": []
+          },
+          {
+            "label": "Our Affiliates",
+            "target": "our-affiliates",
+            "external": false,
+            "visible": true,
+            "children": []
+          },
+          {
+            "label": "Our Donors",
+            "target": "donors",
+            "external": false,
+            "visible": true,
+            "children": []
+          }
+        ]
+      },
+      {
+        "label": "Support Us!",
+        "target": "support",
+        "external": false,
+        "visible": true,
+        "children": []
+      }
+    ],
+    "utility": [
+      {
+        "label": "Avenue of the Arts",
+        "target": "avenue-of-the-arts",
+        "external": false,
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Walking Tour",
+        "target": "walking-tour",
+        "external": false,
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Art Guide",
+        "target": "art-guide",
+        "external": false,
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Parking",
+        "target": "first-friday-parking",
+        "external": false,
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Contact",
+        "target": "contact",
+        "external": false,
+        "visible": true,
+        "children": []
+      },
+      {
+        "label": "Volunteering",
+        "target": "volunteer",
+        "external": false,
+        "visible": true,
+        "children": []
+      }
+    ]
+  },
+  "chrome": {
+    "header_logo": "assets/images/lycoming-arts-logo.png",
+    "header_alt": "Lycoming Arts — Est. 1960",
+    "header_link": "@site/",
+    "footer_logo": "assets/images/lycoming-arts-logo.png",
+    "footer_alt": "Lycoming Arts — Est. 1960",
+    "footer_logo_link": "@site/",
+    "srsa_logo": "assets/images/footer/srsa.png",
+    "srsa_alt": "Susquehanna River School of Art",
+    "srsa_link": "https://srsarts.org",
+    "first_friday_logo": "assets/images/footer/first-friday.png",
+    "first_friday_alt": "Williamsport First Friday",
+    "first_friday_link": "@site/first-friday",
+    "storytellers_logo": "assets/images/footer/storytellers.png",
+    "storytellers_alt": "Storytellers Book Fair",
+    "storytellers_link": "@site/storytellers-book-club",
+    "rvff_logo": "assets/images/footer/rvff.png",
+    "rvff_alt": "River Valley Film Festival",
+    "rvff_link": "@site/rvff/",
+    "wild_valleys_logo": "assets/images/footer/wild-valleys.png",
+    "wild_valleys_alt": "Wild Valleys Film Office",
+    "wild_valleys_link": "@site/wild-valleys-film-office",
+    "christmas_logo": "assets/images/footer/christmas.png",
+    "christmas_alt": "German Christmas Market",
+    "christmas_link": "@site/german-christmas-market",
+    "public_art_logo": "assets/images/footer/public-art.png",
+    "public_art_alt": "Public ArtWorks",
+    "public_art_link": "@site/publicartworks",
+    "tagline": "Art brings us together.",
+    "support_label": "Support the arts",
+    "support_link": "@site/support",
+    "org": "Lycoming Arts",
+    "address": "46 West 4th Street\nWilliamsport, PA 17701",
+    "phone": "570-844-0073",
+    "phone_link": "tel:+15708440073",
+    "contact_label": "Contact us",
+    "contact_link": "@site/contact",
+    "facebook": "https://www.facebook.com/lycomingarts",
+    "instagram": "https://www.instagram.com/lycomingarts/",
+    "diversity_heading": "DIVERSITY STATEMENT",
+    "diversity_text": "Fostering and empowering unique expressions of art and engaging with our entire community best represents Lycoming Arts and how we harness the power of our diversity. Lycoming Arts is Formative, Relevant, Inclusive, and Collectively Creative.",
+    "copyright": "Lycoming Arts",
+    "committee_label": "Committee Meetings Calendar",
+    "committee_link": "@site/committee-meetings-calendar"
+  }
+}
